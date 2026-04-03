@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -6,7 +8,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Project, ProjectCard } from "@/components/ProjectCard";
+import { type Project, ProjectCard } from "@/components/ProjectCard";
+import { ProjectDialog } from "@/components/ProjectDialog";
 
 const projects: Project[] = [
   {
@@ -16,11 +19,25 @@ const projects: Project[] = [
       "Direct integration into client websites.",
     ],
     imgSrc: "/screen_experience_veesual_desktop.png",
+    longDescription:
+      "Developed immersive virtual try-on experiences allowing e-commerce customers to visualize clothing on themselves in real-time. Integrated directly into client storefronts with optimized performance.",
+    techStack: ["React", "TypeScript", "Three.js", "WebGL"],
+    media: [
+      {
+        src: "/videos/virtual-dressing-demo.mp4",
+        label: "Virtual Dressing Demo",
+        poster: "/screen_experience_veesual_desktop.png",
+      },
+    ],
   },
   {
     title: "IoT Mobile App with Augmented Reality",
     description: ["Front-end development and communication with IoT devices"],
     imgSrc: "/sauter_modulo_6.jpeg",
+    longDescription:
+      "Built a mobile application for monitoring and controlling IoT devices with an augmented reality interface for on-site equipment identification and management.",
+    techStack: ["React Native", "AR", "BLE", "IoT"],
+    media: [{ youtubeId: "i-V5AkkHWDs", label: "IoT App Demo" }],
   },
   {
     title: "Maybe yours!",
@@ -29,6 +46,8 @@ const projects: Project[] = [
 ];
 
 export default function ProjectSection() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
   return (
     <div className="w-full h-full flex flex-col justify-evenly items-center gap-y-5 gap-x-24 text-left pb-4 pt-24">
       <div className="flex flex-1 max-h-[50%] md:max-h-[70%] items-center w-full px-12 md:px-0 justify-center">
@@ -50,7 +69,14 @@ export default function ProjectSection() {
                 key={index}
                 className="basis-[85%] md:basis-[30%] max-w-[500px]"
               >
-                <ProjectCard project={project} />
+                <ProjectCard
+                  project={project}
+                  onClick={
+                    project.onlyTitle
+                      ? undefined
+                      : () => setSelectedProject(project)
+                  }
+                />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -62,6 +88,14 @@ export default function ProjectSection() {
           )}
         </Carousel>
       </div>
+
+      <ProjectDialog
+        project={selectedProject}
+        open={selectedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProject(null);
+        }}
+      />
     </div>
   );
 }
