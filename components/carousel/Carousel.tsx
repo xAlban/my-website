@@ -10,10 +10,11 @@ import {
 
 interface CarouselProps {
   items: string[];
+  label?: string;
   delay?: number;
 }
 
-const Carousel: React.FC<CarouselProps> = ({ items, delay = 3000 }) => {
+const Carousel: React.FC<CarouselProps> = ({ items, delay = 3000, label }) => {
   if (!items || items.length === 0) {
     return null;
   }
@@ -45,6 +46,7 @@ const Carousel: React.FC<CarouselProps> = ({ items, delay = 3000 }) => {
             </CarouselItem>
           ))}
         </CarouselContent>
+        {label && <div className="text-center italic">{label}</div>}
       </CarouselPrimitive>
     </div>
   );
